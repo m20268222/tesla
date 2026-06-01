@@ -443,22 +443,24 @@ body{
 /* =================================================================
    NAV ARROWS
    ================================================================= */
+/* up (prev) / down (next) stacked at bottom-centre — matches vertical scroll */
 .navarrow{ position:fixed; left:50%; transform:translateX(-50%); z-index:30;
-  width:54px; height:54px; border-radius:50%;
+  width:50px; height:50px; border-radius:50%;
   background:var(--glass); border:1px solid var(--stroke);
-  backdrop-filter:blur(14px); display:grid; place-items:center;
-  transition:opacity .4s,transform .4s,background .4s,border-color .4s; opacity:.6; }
+  backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%);
+  display:grid; place-items:center;
+  transition:opacity .4s,background .4s,border-color .4s; opacity:.55; }
 .navarrow:hover{ opacity:1; background:var(--glass-strong); border-color:var(--stroke-strong); }
-.navarrow svg{ width:24px; height:24px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-.navarrow--prev{ top:calc(50% - 70px); transform:translateX(-50%) translateY(-50%); }
-.navarrow--next{ bottom:30px; }
+.navarrow svg{ width:23px; height:23px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.navarrow--prev{ bottom:86px; }
+.navarrow--next{ bottom:28px; }
 .navarrow.is-hidden{ opacity:0; pointer-events:none; }
 
 /* =================================================================
    SCROLL HINT
    ================================================================= */
-.scroll-hint{ position:fixed; bottom:28px; left:50%; transform:translateX(-50%); z-index:25;
-  display:flex; flex-direction:column; align-items:center; gap:8px;
+.scroll-hint{ position:fixed; bottom:32px; left:clamp(28px,4vw,56px); z-index:25;
+  display:flex; flex-direction:row; align-items:center; gap:10px;
   font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-mute); font-weight:600;
   transition:opacity .6s; }
 .scroll-hint svg{ width:22px; height:22px; fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; animation:bob 1.8s ease-in-out infinite; }
